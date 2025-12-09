@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Grabi Ba! — Loading</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="index.css" />
+    <style>
+        /* small override for this page */
+        .loader-title {
+            margin-top: 18px;
+            font-weight: 700;
+            text-align: center
+        }
+
+        .loader-sub {
+            color: var(--muted);
+            text-align: center;
+            margin-top: 8px
+        }
+    </style>
+</head>
+
+<body>
+    <div class="loader-wrap">
+        <div class="container">
+            <div class="card" style="text-align:center;max-width:520px;margin:0 auto">
+                <div class="loader" aria-hidden="true"></div>
+                <div class="loader-title">Grabi Ba! Habal-Habal</div>
+                <div class="loader-sub">Connecting riders & drivers in your barangay...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // simple loading to login
+        setTimeout(() => { window.location.href = 'login.html'; }, 1200);
+    </script>
+</body>
+
+</html>

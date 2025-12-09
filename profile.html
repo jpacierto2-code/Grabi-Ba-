@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - Grabi Ba!</title>
+    <link rel="stylesheet" href="profile.css">
+    <script src="app.js"></script>
+</head>
+
+<body onload="loadProfile()">
+
+    <div class="container">
+        <h2 class="title">My Profile</h2>
+
+        <!-- AVATAR -->
+        <div class="avatar-container">
+            <img id="avatarPreview" class="avatar" src="" alt="Profile">
+            <input type="file" id="avatarInput" accept="image/*" onchange="changeAvatar()">
+        </div>
+
+        <!-- PROFILE INFO -->
+        <div class="card">
+            <label>Name</label>
+            <input type="text" id="name" class="input">
+
+            <label>Mobile Number</label>
+            <input type="text" id="mobile" class="input">
+
+            <button class="btn" onclick="saveProfile()">Save Profile</button>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-card">
+            <div class="stat-box">
+                <h3 id="rating">4.9 ⭐</h3>
+                <p>Rating</p>
+            </div>
+            <div class="stat-box">
+                <h3 id="rideCount">0</h3>
+                <p>Total Rides</p>
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="action-list">
+            <a href="wallet.html" class="action">💳 Wallet</a>
+            <a href="support.html" class="action">🆘 Help & Support</a>
+            <a href="#" class="logout" onclick="logoutUser()">🚪 Logout</a>
+        </div>
+
+    </div>
+
+    <script>
+        APP.requireAuth();
+
+        function loadProfile() {
+            const p = APP.getProfile();
+
+            document.getElementById("name").value = p.name;
+            document.getElementById("mobile").value = p.mobile;
+            document.getElementById("rating").innerText = p.rating + " ⭐";
+            document.getElementById("rideCount").innerText = p.totalRides;
+
+            document.getElementById("avatarPreview").src =
+                p.avatar || "https://i.imgur.com/5cX1EJp.png";
+        }
+
+        function saveProfile() {
+            const p = APP.getProfile();
+            p.name = document.getElementById("name").value;
+            p.mobile = document.getElementById("mobile").value;
+            APP.saveProfile(p);
+            alert("Profile updated!");
+        }
+
+        function changeAvatar() {
+            const file = document.getElementById("avatarInput").files[0];
+            const reader = new FileReader();
+            reader.onload = () => {
+                const p = APP.getProfile();
+                p.avatar = reader.result;
+                APP.saveProfile(p);
+                document.getElementById("avatarPreview").src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function logoutUser() {
+            APP.logout();
+            window.location.href = "login.html";
+        }
+    </script>
+
+</body>
+
+</html>
