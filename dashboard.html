@@ -15,26 +15,29 @@
         <div class="navbar">
             <div class="brand">
                 <div class="logo">GB</div>
-                <div>Grabi Ba!<div style="font-size:12px;color:var(--muted)">Habal-Habal Services</div>
+                <div>Grabi Ba!
+                    <div style="font-size:12px;color:var(--muted)">Habal-Habal Services</div>
                 </div>
             </div>
             <div class="navlinks">
                 <a href="dashboard.html">Dashboard</a>
                 <a href="tracking.html">Driver Tracking</a>
-                <a href="history.html" class="active">Ride History</a>
+                <a href="history.html">Ride History</a>
                 <a href="wallet.html">Wallet</a>
+                <a href="profile.html" class="active">Profile</a>
                 <a href="support.html">Support</a>
-                <a href="#" id="logoutBtn" class="btn ghost">Log out</a>
+            </div>
             <div class="wallet-balance">Wallet: ₱<span id="walletBalance">0.00</span></div>
+            <a href="#" id="logoutBtn" class="btn ghost">Log out</a>
         </div>
 
         <!-- Ride Booking Panel -->
         <div class="card">
             <h3>Book a Ride</h3>
-            <label>Pickup Location</label>
-            <input id="pickup" class="input" placeholder="Pickup Address">
-            <label>Dropoff Location</label>
-            <input id="dropoff" class="input" placeholder="Dropoff Address">
+            <label>Pickup Address</label>
+            <input id="pickupAddress" class="input" placeholder="Enter pickup location">
+            <label>Dropoff Address</label>
+            <input id="dropoffAddress" class="input" placeholder="Enter dropoff location">
             <label>Select Driver</label>
             <select id="driverSelect" class="input"></select>
             <button id="bookRideBtn" class="btn">Book Ride</button>
@@ -47,12 +50,6 @@
             <canvas id="ridesChart"></canvas>
         </div>
 
-        <!-- Wallet Chart -->
-        <div class="card">
-            <h3>Wallet Balance Chart</h3>
-            <canvas id="walletChart"></canvas>
-        </div>
-
         <!-- Driver Rating Chart -->
         <div class="card">
             <h3>Driver Ratings Chart</h3>
@@ -60,8 +57,8 @@
         </div>
     </div>
 
-    <script src="dashboard.js"></script>
     <script src="app.js"></script>
+    <script src="dashboard.js"></script>
 </body>
 
 </html>

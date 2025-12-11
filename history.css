@@ -1,12 +1,5 @@
-/* ============================================================
-   HISTORY.CSS — Grabi Ba! Ride History Page
-   Grab-inspired dark theme & glassmorphism
-=============================================================== */
-
-/* Custom Font */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 
-/* Variables */
 :root {
     --primary: #00c26e;
     --primary-dark: #009a54;
@@ -18,7 +11,6 @@
     --neon: 0 0 8px rgba(0, 255, 150, 0.5);
 }
 
-/* Body */
 body {
     margin: 0;
     font-family: "Poppins", sans-serif;
@@ -26,20 +18,19 @@ body {
     color: var(--text);
 }
 
-/* Container */
 .container {
-    width: 100%;
-    max-width: 1100px;
+    width: 95%;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 20px;
 }
 
-/* Navbar */
 .navbar {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 20px;
+    flex-wrap: wrap;
 }
 
 .brand {
@@ -64,6 +55,7 @@ body {
 .navlinks {
     display: flex;
     gap: 10px;
+    flex-wrap: wrap;
 }
 
 .navlinks a {
@@ -81,61 +73,55 @@ body {
     color: #fff;
 }
 
-/* Ghost button style */
-.btn.ghost {
-    background: transparent;
-    border: 1px solid rgba(0, 255, 150, 0.4);
-    color: var(--primary);
-    font-weight: 500;
-    transition: 0.25s;
+.wallet-balance {
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 5px;
 }
 
-.btn.ghost:hover {
-    background: rgba(0, 255, 150, 0.08);
-}
-
-/* ----------------------------
-   CARD
------------------------------ */
 .card {
     background: var(--card-bg);
     padding: 20px;
     border-radius: 16px;
     box-shadow: var(--shadow);
+    margin-bottom: 20px;
     transition: 0.3s;
 }
 
 .card:hover {
     transform: scale(1.02);
-    box-shadow: 0 6px 30px rgba(0, 255, 150, 0.3);
+    box-shadow: 0 6px 30px rgba(0, 255, 150, 0.25);
 }
 
-/* Card List */
-.card-list {
-    margin-top: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.input,
+select {
+    width: 100%;
+    padding: 10px;
+    margin: 6px 0 12px 0;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
 }
 
-/* Each ride stat */
-.stat {
-    padding: 12px 14px;
-    background: rgba(255, 255, 255, 0.02);
-    border-radius: 12px;
-    display: flex;
-    justify-content: space-between;
-    transition: 0.25s;
+/* Driver select options */
+#driverSelect option.available {
+    background-color: rgba(0, 194, 110, 0.3);
 }
 
-.stat:hover {
-    background: rgba(0, 255, 150, 0.05);
+#driverSelect option.busy {
+    background-color: rgba(255, 50, 50, 0.3);
+    color: #fff;
 }
 
-/* Ride details */
-.stat div {
-    display: flex;
-    flex-direction: column;
+.btn {
+    background: var(--primary);
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    color: #081226;
+    font-weight: 600;
+    cursor: pointer;
 }
 
 .small {
@@ -143,20 +129,13 @@ body {
     color: var(--muted);
 }
 
-/* Headings */
-h3 {
-    margin-top: 0;
-}
-
 /* Responsive */
-@media (max-width: 480px) {
-    .card {
-        padding: 16px;
+@media(max-width:768px) {
+    .navlinks {
+        flex-direction: column;
     }
 
-    .logo {
-        width: 36px;
-        height: 36px;
-        font-size: 14px;
+    .wallet-balance {
+        margin-top: 10px;
     }
 }
